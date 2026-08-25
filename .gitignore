@@ -1,0 +1,18 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Training outputs (checkpoints can be large)
+saves/
+output/
+runs/
+
+# LLaMA-Factory caches
+data/cache/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/

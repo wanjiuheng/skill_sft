@@ -1,0 +1,23 @@
+{
+  "skillrl_alfworld": {
+    "file_name": "../../SkillRL-SFT-Data/alfworld/train-00000-of-00001.parquet",
+    "columns": {
+      "prompt": "instruction",
+      "response": "output"
+    }
+  },
+  "skillrl_webshop": {
+    "file_name": "../../SkillRL-SFT-Data/webshop/train-00000-of-00001.parquet",
+    "columns": {
+      "prompt": "instruction",
+      "response": "output"
+    }
+  },
+  "skillrl_search": {
+    "file_name": "../../SkillRL-SFT-Data/search/train-00000-of-00001.parquet",
+    "columns": {
+      "prompt": "instruction",
+      "response": "output"
+    }
+  }
+}
