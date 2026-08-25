@@ -8,7 +8,11 @@
 
 ```
 skill_sft/
-├── data/dataset_info.json              # 登记 3 个 parquet 数据集（指向 ../SkillRL-SFT-Data）
+├── data/
+│   ├── dataset_info.json              # 登记 3 个 parquet 数据集
+│   ├── alfworld/train-00000-of-00001.parquet
+│   ├── webshop/train-00000-of-00001.parquet
+│   └── search/train-00000-of-00001.parquet
 ├── configs/
 │   ├── qwen2.5-3b_full_sft.yaml        # Qwen2.5-3B-Instruct 全量 SFT 配置
 │   └── qwen3-1.7b_full_sft.yaml        # Qwen3-1.7B 全量 SFT 配置
@@ -29,8 +33,7 @@ skill_sft/
 
    Qwen3 需要 `transformers >= 4.51.0`，LLaMA-Factory 新版本已自带。
 
-2. **数据**：本工程直接读取同目录上一级的 `../SkillRL-SFT-Data/` 下的 parquet 文件。
-   若目录结构不同，改 `data/dataset_info.json` 里的 `file_name` 路径（相对 `skill_sft/data/`）。
+2. **数据**：3 个 parquet 数据集已随仓库放进 `data/`，clone 下来即可直接用，无需额外下载或改路径。
 
 3. **GPU**：单卡 80GB（A100/H100）即可跑 3B / 1.7B 全量微调。
 
