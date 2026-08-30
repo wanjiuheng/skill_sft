@@ -50,6 +50,14 @@ bash scripts/train.sh qwen3-1.7b webshop
 bash scripts/train.sh qwen3-1.7b search
 ```
 
+默认从 HuggingFace 拉基座模型（国内网络需先 `export HF_ENDPOINT=https://hf-mirror.com`）。
+若模型已下载到本地，用环境变量 `MODEL_PATH` 指向本地目录即可跳过下载：
+
+```bash
+MODEL_PATH=/models/wanjh2/models/Qwen/Qwen3-1.7B bash scripts/train.sh qwen3-1.7b alfworld
+MODEL_PATH=/models/wanjh2/models/Qwen/Qwen2.5-3B-Instruct bash scripts/train.sh qwen2.5-3b alfworld
+```
+
 checkpoint 落在 `saves/<model>-<env>-sft/`。
 
 ## 超参（对齐论文 Appendix B.1 表 4）
