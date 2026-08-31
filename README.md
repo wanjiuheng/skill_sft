@@ -50,13 +50,20 @@ bash scripts/train.sh qwen3-1.7b webshop
 bash scripts/train.sh qwen3-1.7b search
 ```
 
-默认从 HuggingFace 拉基座模型（国内网络需先 `export HF_ENDPOINT=https://hf-mirror.com`）。
-若模型已下载到本地，用环境变量 `MODEL_PATH` 指向本地目录即可跳过下载：
+两个 yaml 的 `model_name_or_path` 默认指向训练机上的本地模型目录：
 
-```bash
-MODEL_PATH=/models/wanjh2/models/Qwen/Qwen3-1.7B bash scripts/train.sh qwen3-1.7b alfworld
-MODEL_PATH=/models/wanjh2/models/Qwen/Qwen2.5-3B-Instruct bash scripts/train.sh qwen2.5-3b alfworld
-```
+- `configs/qwen2.5-3b_full_sft.yaml` → `/models/wanjh2/models/Qwen/Qwen2.5-3B-Instruct`
+- `configs/qwen3-1.7b_full_sft.yaml` → `/models/wanjh2/models/Qwen/Qwen3-1.7B`
+
+所以在训练机上 `git pull` 后直接跑即可，无需下载模型。
+
+若换到别的机器、本地路径不同，二选一：
+- 直接改 yaml 里的 `model_name_or_path`；
+- 或用环境变量覆盖（优先于 yaml）：
+  ```bash
+  MODEL_PATH=/path/to/your/model bash scripts/train.sh qwen3-1.7b alfworld
+  ```
+- 想走 HuggingFace 在线拉取，则把 yaml 的 `model_name_or_path` 改回 `Qwen/Qwen3-1.7B` 等官方 id（国内网络先 `export HF_ENDPOINT=https://hf-mirror.com`）。
 
 checkpoint 落在 `saves/<model>-<env>-sft/`。
 

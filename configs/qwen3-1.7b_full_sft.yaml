@@ -1,5 +1,5 @@
 ### model
-model_name_or_path: Qwen/Qwen3-1.7B
+model_name_or_path: /models/wanjh2/models/Qwen/Qwen3-1.7B
 trust_remote_code: true
 
 ### method
